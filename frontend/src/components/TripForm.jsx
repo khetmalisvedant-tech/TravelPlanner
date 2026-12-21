@@ -37,7 +37,7 @@ export default function TripForm({ initialTrip = emptyTrip, submitLabel, onSubmi
     setError("");
     setSaving(true);
     try {
-      await await onSubmit({
+      await onSubmit({
       ...trip,
       budget: Number(trip.budget || 0),
       budget_allocations: {
@@ -56,11 +56,14 @@ export default function TripForm({ initialTrip = emptyTrip, submitLabel, onSubmi
   
       
 function calculateSavings() {
-  return Number(trip.budget || 0) - (
-    Number(trip.hotel_budget || 0) +
-    Number(trip.shopping_budget || 0) +
-    Number(trip.food_budget || 0)
-  );
+  const allocation = {
+    ...trip.budget_allocations,
+    accommodation: Number(trip.HotelBudget || 0),
+    shopping: Number(trip.ShoppingBudget || 0),
+    food: Number(trip.FoodExpenses || 0),
+  };
+  const totalExpenses = Object.values(allocation).reduce((sum, value) => sum + value, 0);
+  return Number(trip.budget || 0) - totalExpenses;
 }
 const totalSavings = calculateSavings();
 const isOverBudget = totalSavings < 0;
@@ -199,7 +202,7 @@ const isOverBudget = totalSavings < 0;
       </div>
 
 
-      <div className="flex margin-top-10 align-items-space-between gap-3">
+      <div className="flex disable:opacity-50 gap-3">
         <button
           type="submit"
           disabled={saving}
