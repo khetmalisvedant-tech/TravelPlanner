@@ -1,7 +1,7 @@
 
 import math
 from datetime import datetime
-from unicodedata import category
+
 
 # Each validate_* function returns (cleaned_values, error_message).
 # Exactly one of the two is None.
@@ -48,7 +48,7 @@ def read_date(data, key, label):
     return parsed, None
 
 
-def validate_budget_allocations(data, budget):
+def validate_budget_allocations(data):
     if data is None:
         data = {}
 
@@ -114,7 +114,6 @@ def validate_trip(data):
 
     allocations, error = validate_budget_allocations(
         data.get("budget_allocations", {}),
-        budget,
     )
     if error:
         return None, error

@@ -29,12 +29,6 @@ def trip_to_dict(row):
     except (TypeError, ValueError):
         trip["budget_allocations"] = {}
 
-    trip["image_url"] = (
-        f"/api/trips/{trip['id']}/image"
-        if trip.get("image_filename")
-        else None
-    )
-
     trip["status"] = get_trip_status(
         trip["start_date"],
         trip["end_date"],

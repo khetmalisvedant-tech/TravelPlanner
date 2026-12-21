@@ -14,7 +14,6 @@ CREATE TABLE IF NOT EXISTS trips (
     description TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     budget_allocations TEXT NOT NULL DEFAULT '{}',
-    image_filename TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS activities (
@@ -50,7 +49,7 @@ def init_db(path):
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
 
-    # Migrate databases created before budget allocations and images existed.
+    # Migrate databases created before budget allocations existed.
     columns = {
         row["name"]
         for row in db.execute("PRAGMA table_info(trips)").fetchall()
@@ -59,11 +58,6 @@ def init_db(path):
     if "budget_allocations" not in columns:
         db.execute(
             "ALTER TABLE trips ADD COLUMN budget_allocations TEXT NOT NULL DEFAULT '{}'"
-        )
-
-    if "image_filename" not in columns:
-        db.execute(
-            "ALTER TABLE trips ADD COLUMN image_filename TEXT NOT NULL DEFAULT ''"
         )
 
     db.commit()

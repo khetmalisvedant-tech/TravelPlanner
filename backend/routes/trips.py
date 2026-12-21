@@ -9,7 +9,7 @@ from validation import parse_id, validate_trip
 bp = Blueprint("trips", __name__, url_prefix="/api/trips")
 
 
-@bp.get("")
+@bp.get(" ")
 def list_trips():
     search = request.args.get("search", "").strip()
     status = request.args.get("status", "").strip().lower()
@@ -31,7 +31,7 @@ def list_trips():
     return jsonify(trips)
 
 
-@bp.post("")
+@bp.post( "")
 def create_trip():
     trip, error = validate_trip(request.get_json(silent=True))
     if error:
