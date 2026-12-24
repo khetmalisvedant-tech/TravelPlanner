@@ -81,8 +81,8 @@ export default function TripDetailsPage() {
 
   const totalExpenses = Object.values(
     trip.budget_allocations || {}
-    ).reduce((sum, value) => sum + Number(value), 0);
-    const totalSavings = Number(trip.budget) - totalExpenses;
+  ).reduce((sum, value) => sum + Number(value), 0);
+  const totalSavings = Number(trip.budget) - totalExpenses;
 
 
   return (
